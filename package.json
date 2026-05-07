@@ -1,0 +1,47 @@
+{
+  "name": "annotaur",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Annotaur — browser annotation extension with WebDAV sync.",
+  "author": "David Fischer",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theUpsider/annotaur"
+  },
+  "homepage": "https://github.com/theUpsider/annotaur",
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:chrome": "pnpm --filter @annotaur/extension build:chrome",
+    "build:firefox": "pnpm --filter @annotaur/extension build:firefox",
+    "dev": "pnpm --filter @annotaur/extension dev",
+    "test": "pnpm -r test",
+    "test:unit": "pnpm -r test:unit",
+    "test:e2e": "pnpm --filter @annotaur/e2e test",
+    "test:coverage": "pnpm --filter @annotaur/extension test:coverage",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "trace": "tsx scripts/check-requirements-trace.ts",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm trace && pnpm build:chrome && pnpm build:firefox"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13",
+    "@types/node": "^22",
+    "eslint": "^9.13",
+    "eslint-plugin-react": "^7.37",
+    "eslint-plugin-react-hooks": "^5.0",
+    "globals": "^15.11",
+    "prettier": "^3.3",
+    "tsx": "^4.19",
+    "typescript": "^5.6",
+    "typescript-eslint": "^8.12"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+build
+coverage
+pnpm-lock.yaml
+packages/extension/manifest.json
+playwright-report
+test-results
+.vite
+requirements-manifest.json
+requirements/
+README.md
+REQUIREMENTS_INDEX.md
+REQUIREMENT_TEMPLATE.md
+.sisyphus/

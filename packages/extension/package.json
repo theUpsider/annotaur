@@ -1,0 +1,41 @@
+{
+  "name": "@annotaur/extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ANNOTAUR_BROWSER=chrome vite build --watch --mode chrome",
+    "build:chrome": "pnpm generate:manifest:chrome && ANNOTAUR_BROWSER=chrome vite build --mode chrome && ANNOTAUR_BROWSER=chrome vite build --mode chrome --config vite.content.config.ts",
+    "build:firefox": "pnpm generate:manifest:firefox && ANNOTAUR_BROWSER=firefox vite build --mode firefox && ANNOTAUR_BROWSER=firefox vite build --mode firefox --config vite.content.config.ts",
+    "build": "pnpm build:chrome && pnpm build:firefox",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "test:unit": "vitest run --passWithNoTests",
+    "test:coverage": "vitest run --coverage --passWithNoTests",
+    "generate:manifest": "tsx scripts/generate-manifest.ts",
+    "generate:manifest:chrome": "tsx scripts/generate-manifest.ts --browser chrome --out manifest.chrome.json",
+    "generate:manifest:firefox": "tsx scripts/generate-manifest.ts --browser firefox --out manifest.firefox.json",
+    "generate:icons": "tsx scripts/make-placeholder-icons.ts"
+  },
+  "dependencies": {
+    "idb": "^8.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^18.3",
+    "react-dom": "^18.3",
+    "webextension-polyfill": "^0.12"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3",
+    "@types/react-dom": "^18.3",
+    "@types/webextension-polyfill": "^0.12",
+    "@vitejs/plugin-react": "^4.3",
+    "@vitest/coverage-v8": "^2.1",
+    "fake-indexeddb": "^6.0",
+    "happy-dom": "^15.0",
+    "jsdom": "^25.0",
+    "typescript": "^5.6",
+    "vite": "^5.4",
+    "vitest": "^2.1"
+  }
+}

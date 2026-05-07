@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+coverage
+.turbo
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+packages/*/dist
+packages/*/coverage
+packages/extension/manifest.json
+test-results
+playwright-report
+.vite
+.cache

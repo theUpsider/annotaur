@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "Annotaur",
+  "short_name": "Annotaur",
+  "version": "0.1.0",
+  "description": "Annotate any web page with resilient anchoring, offline storage, and WebDAV sync.",
+  "author": "David Fischer",
+  "homepage_url": "https://github.com/theUpsider/annotaur",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Annotaur",
+    "default_popup": "ui/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "ui/options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "tabs",
+    "downloads",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/index.js"],
+      "css": ["content/index.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["ui/shell/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "create-annotation": {
+      "suggested_key": {
+        "default": "Alt+A"
+      },
+      "description": "Create annotation from selection"
+    },
+    "toggle-sidepanel": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Toggle Annotaur side panel"
+    },
+    "undo": {
+      "suggested_key": {
+        "default": "Alt+Z"
+      },
+      "description": "Undo last annotation action"
+    },
+    "redo": {
+      "suggested_key": {
+        "default": "Alt+Shift+Z"
+      },
+      "description": "Redo last annotation action"
+    }
+  },
+  "background": {
+    "scripts": ["background/index.js"],
+    "type": "module"
+  },
+  "sidebar_action": {
+    "default_title": "Annotaur",
+    "default_panel": "ui/sidepanel/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "annotaur@theupsider.dev",
+      "strict_min_version": "115.0"
+    }
+  }
+}
